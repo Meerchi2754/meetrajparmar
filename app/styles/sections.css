@@ -1,0 +1,34 @@
+/* Section order: home → projects → skills → about → contact. */
+section {
+  position: relative;
+  width: 100%;
+}
+
+section#home {
+  min-height: 100vh;
+}
+
+section#projects,
+section#about {
+  background: var(--bg);
+}
+
+section#skills {
+  background: var(--bg-alt);
+}
+
+/* Dithered seam: a strip of the previous section's colour in checked pixels. */
+section#skills::before,
+section#about::before {
+  --from: var(--bg);
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16px;
+  background: conic-gradient(var(--from) 25%, transparent 0 50%, var(--from) 0 75%, transparent 0)
+    0 0 / 16px 16px;
+}
+
+section#about::before {
+  --from: var(--bg-alt);
+}

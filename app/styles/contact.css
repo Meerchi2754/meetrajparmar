@@ -1,0 +1,96 @@
+.contact-container {
+  --contact-ink: var(--ink-fixed);
+  padding: 96px 20px 40px;
+  text-align: center;
+  color: var(--contact-ink);
+  background: var(--orange);
+}
+
+.dark-mode .contact-container {
+  --contact-ink: var(--cream);
+  background: var(--bg-alt);
+}
+
+.contact-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-subtitle {
+  margin-bottom: 32px;
+  font-size: 1.15rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 40px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.info-item .pixel-icon {
+  font-size: 2rem;
+}
+
+.info-item a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.social-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  font-size: 3rem;
+  color: var(--ink-fixed);
+  background: var(--cream);
+  border: 4px solid var(--ink-fixed);
+  box-shadow: 5px 5px 0 var(--shadow);
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+
+.social-icon:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+/* Its cropped bottom edge sits directly on the line below. */
+.pixel-peek {
+  display: block;
+  width: 320px;
+  max-width: 80%;
+  height: auto;
+  margin: 56px auto 0;
+}
+
+.footer-line {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 4px solid var(--contact-ink);
+}
+
+@media (max-width: 768px) {
+  .contact-container {
+    padding: 72px 16px 32px;
+  }
+
+  .pixel-peek {
+    width: 240px;
+    margin-top: 44px;
+  }
+}

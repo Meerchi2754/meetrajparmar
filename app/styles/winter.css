@@ -1,0 +1,65 @@
+/* Winter extras. Turn them all off with WINTER in lib/siteConfig.ts. */
+.snow-fall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.window-snow {
+  animation: window-snow 17s steps(78) infinite;
+}
+
+@keyframes window-snow {
+  to { transform: translateY(78px); }
+}
+
+/* Snow that has settled, drawn on canvas by components/ui/PixelSnow.tsx. */
+.scene-snow,
+.snow-cap {
+  position: absolute;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.scene-snow {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Along the top edge of cards. The snow rests 7 rows of 4px down. */
+.snow-cap {
+  z-index: 1;
+  top: -28px;
+  left: -4px;
+  width: calc(100% + 8px);
+  height: 120px;
+}
+
+.winter .footer-line {
+  position: relative;
+}
+
+/* The page ends in a snowdrift, full width, with the portrait behind it. */
+.winter .footer-line {
+  height: 44px;
+  max-width: none;
+  margin: 0 -20px -40px;
+  background: #ffffff;
+  border: 0;
+}
+
+.winter .footer-line .snow-cap {
+  left: 0;
+  width: 100%;
+  height: 28px;
+}
+
+/* Matches the narrower padding of .contact-container on phones. */
+@media (max-width: 768px) {
+  .winter .footer-line {
+    margin: 0 -16px -32px;
+  }
+}

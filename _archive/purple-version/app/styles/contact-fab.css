@@ -1,0 +1,39 @@
+/* Phones only: a sticky shortcut to the Contact section. */
+.contact-fab {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .contact-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    padding: 12px 20px;
+    font-family: var(--font-poppins), sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: 3px solid #ffffff;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .contact-fab.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.contact-fab .pixel-icon {
+  font-size: 1.5rem;
+}

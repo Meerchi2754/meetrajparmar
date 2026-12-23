@@ -1,26 +1,198 @@
-@import "tailwindcss";
+/* Fonts are loaded with next/font in app/layout.tsx. */
 
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---- Colours: cream and ink by day, navy by night ---- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --orange: #f28c3c;
+  --red: #c43235;
+  --ink-fixed: #1d1b33;
+  --cream: #fff3dc;
+  --display: var(--font-pixelify), var(--font-vt323), monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.light-mode {
+  color-scheme: light;
+  --bg: #fdf1dc;
+  --bg-alt: #f7dfb8;
+  --panel: #fffaf0;
+  --ink: #1d1b33;
+  --muted: #4a4762;
+  --line: #1d1b33;
+  --shadow: #1d1b33;
+  --accent: #a83e12;
+  --tint: #fbe6c6;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark-mode {
+  color-scheme: dark;
+  --bg: #12162e;
+  --bg-alt: #1a2042;
+  --panel: #222a55;
+  --ink: #fff3dc;
+  --muted: #cbcce0;
+  --line: #4a5593;
+  --shadow: #080a18;
+  --accent: #ffb066;
+  --tint: #1a2042;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Keep anchor targets clear of the fixed navbar. */
+  scroll-padding-top: 84px;
+  background: var(--bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--ink-fixed);
+}
+
+/* Visible keyboard focus everywhere (mouse clicks don't trigger it). */
+:focus-visible {
+  outline: 4px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Hide content visually but keep it for screen readers. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Shared section heading (see components/ui/SectionTitle.tsx) ---- */
+.section-heading {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-label {
+  display: block;
+  font-family: var(--font-vt323), monospace;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.section-title-text {
+  font-family: var(--display);
+  font-size: 3.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.section-title-text span {
+  color: var(--accent);
+}
+
+.section-heading.on-color {
+  margin-bottom: 24px;
+}
+
+.section-heading.on-color :is(.section-label, .section-title-text, .section-title-text span) {
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .section-heading {
+    margin-bottom: 40px;
+  }
+
+  .section-title-text {
+    font-size: 2.75rem;
+  }
+}
+
+/* ---- Buttons: they press down into their shadow ---- */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 22px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink-fixed);
+  background: var(--orange);
+  border: 3px solid var(--ink-fixed);
+  box-shadow: 5px 5px 0 var(--shadow);
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+
+.pixel-btn.secondary {
+  color: var(--ink);
+  background: var(--panel);
+  border-color: var(--line);
+}
+
+.pixel-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.pixel-btn:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+.pixel-btn svg {
+  font-size: 1.5rem;
+}
+
+/* Streamline Pixel icons (components/ui/PixelIcons.tsx) */
+.pixel-icon {
+  flex-shrink: 0;
+}
+
+/* The pixel portrait blinks wherever it appears. */
+.pixel-peek-lids {
+  opacity: 0;
+  animation: pixel-blink 5s steps(1) infinite;
+}
+
+@keyframes pixel-blink {
+  0%, 94%, 100% { opacity: 0; }
+  95%, 97% { opacity: 1; }
 }

@@ -1,0 +1,174 @@
+/* Fonts (Poppins, VT323) are loaded with next/font in app/layout.tsx. */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Keep anchor targets clear of the fixed navbar. */
+  scroll-padding-top: 90px;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+}
+
+body {
+  font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Visible keyboard focus everywhere (mouse clicks don't trigger it). */
+:focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+/* Hide content visually but keep it for screen readers (e.g. form labels). */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Shared section heading (see components/ui/SectionTitle.tsx) ---- */
+.section-heading {
+  text-align: center;
+  margin-bottom: 64px;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.section-label {
+  display: block;
+  font-family: var(--font-vt323), monospace;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  color: #667eea;
+  margin-bottom: 4px;
+}
+
+.dark-mode .section-label {
+  color: #a78bfa;
+}
+
+.section-title-text {
+  position: relative;
+  display: inline-block;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #2d3748;
+}
+
+.dark-mode .section-title-text {
+  color: #e2e8f0;
+}
+
+.section-title-text span {
+  background: linear-gradient(120deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark-mode .section-title-text span {
+  background-image: linear-gradient(120deg, #a78bfa 0%, #f0abfc 100%);
+}
+
+/* Pixel-block underline */
+.section-title-text::after {
+  content: '';
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #667eea 0 12px, #764ba2 12px 24px);
+}
+
+/* Variant for coloured backgrounds (Contact) */
+.section-heading.on-color {
+  margin-bottom: 40px;
+}
+
+.section-heading.on-color .section-label {
+  color: #ffd89b;
+}
+
+.section-heading.on-color .section-title-text {
+  color: #ffffff;
+}
+
+.section-heading.on-color .section-title-text span {
+  background-image: linear-gradient(120deg, #ffd89b 0%, #fbc2eb 100%);
+}
+
+.section-heading.on-color .section-title-text::after {
+  background: repeating-linear-gradient(90deg, #ffd89b 0 12px, #fbc2eb 12px 24px);
+}
+
+@media (max-width: 968px) {
+  .section-title-text {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-heading {
+    margin-bottom: 48px;
+  }
+
+  .section-title-text {
+    font-size: 2rem;
+  }
+
+  .section-label {
+    font-size: 1.25rem;
+  }
+}
+
+/* Streamline Pixel icons (components/ui/PixelIcons.tsx) */
+.pixel-icon {
+  flex-shrink: 0;
+}

@@ -1,0 +1,210 @@
+.about-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 80px 20px;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.about-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  padding: 60px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dark-mode .about-content {
+  background: #1e293b;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.about-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  margin-right: 40px;
+}
+
+.image-container {
+  position: relative;
+  width: 280px;
+  height: 350px;
+  /* Keeps the z-index: -1 panel in front of the card, behind the photo. */
+  isolation: isolate;
+}
+
+.image-container::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  right: 15px;
+  bottom: 15px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 20px;
+  z-index: -1;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: transform 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.about-text {
+  flex: 2;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #4a5568;
+}
+
+.dark-mode .about-text {
+  color: #cbd5e0;
+}
+
+.about-heading {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.dark-mode .about-heading {
+  color: #e2e8f0;
+}
+
+.about-subheading {
+  font-size: 1.2rem;
+  margin-top: 25px;
+  margin-bottom: 15px;
+  color: #667eea;
+  font-weight: 600;
+}
+
+.capabilities-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.capabilities-list li {
+  padding: 10px 0;
+  padding-left: 25px;
+  position: relative;
+}
+
+/* Pixel-square bullet */
+.capabilities-list li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 21px;
+  width: 8px;
+  height: 8px;
+  background: #667eea;
+  box-shadow: 2px 2px 0 #764ba2;
+}
+
+.stats-container {
+  display: flex;
+  gap: 30px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 15px;
+  min-width: 120px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 8px;
+  text-align: center;
+}
+
+.about-resume-btn {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 25px;
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.about-resume-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.about-text p {
+  margin-bottom: 20px;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .about-content {
+    flex-direction: column;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .about-image {
+    margin-right: 0;
+    margin-bottom: 30px;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .about-section {
+    padding: 60px 15px;
+  }
+
+  .about-content {
+    padding: 30px 20px;
+  }
+
+  .image-container {
+    width: 220px;
+    height: 280px;
+  }
+
+  .about-text {
+    font-size: 1rem;
+  }
+}

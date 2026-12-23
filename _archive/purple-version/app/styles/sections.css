@@ -1,0 +1,70 @@
+/* Base reset, fonts and focus styles live in globals.css. */
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+main {
+  width: 100%;
+}
+
+section {
+  width: 100%;
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+/* Only the hero fills the screen; the rest size to their content. */
+section#home {
+  min-height: 100vh;
+}
+
+/* Section order: home → projects → skills → about → contact.
+   Each gradient starts where the previous one ends, so there are no seams. */
+
+/* Light Mode Styles */
+.light-mode section#home {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.light-mode section#projects {
+  background: linear-gradient(to bottom, #ffffff, #f0f4f8);
+}
+
+.light-mode section#skills {
+  background: linear-gradient(to bottom, #f0f4f8, #e8eef3);
+}
+
+.light-mode section#about {
+  background: linear-gradient(to bottom, #e8eef3, #f8f9fa);
+}
+
+.light-mode section#contact {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Dark Mode Styles */
+.dark-mode {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+.dark-mode section#home {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+.dark-mode section#projects {
+  background: linear-gradient(to bottom, #0f172a, #131c31);
+}
+
+.dark-mode section#skills {
+  background: linear-gradient(to bottom, #131c31, #0f172a);
+}
+
+.dark-mode section#about {
+  background: linear-gradient(to bottom, #0f172a, #131c31);
+}
+
+.dark-mode section#contact {
+  background: #131c31;
+}

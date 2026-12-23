@@ -1,0 +1,356 @@
+.projects-section {
+  padding: 80px 20px;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.projects-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.project-container {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.dark-mode .project-container {
+  background: #1e293b;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.project-container.reverse {
+  flex-direction: row-reverse;
+}
+
+.project-details {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.project-details h3 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #2d3748;
+  font-weight: 700;
+}
+
+.dark-mode .project-details h3 {
+  color: #e2e8f0;
+}
+
+.project-details p {
+  color: #4a5568;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  font-size: 1.05rem;
+}
+
+.dark-mode .project-details p {
+  color: #cbd5e0;
+}
+
+.project-description {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.project-problem,
+.project-role {
+  margin-bottom: 15px;
+  padding: 12px;
+  background: rgba(102, 126, 234, 0.1);
+  border-left: 3px solid #667eea;
+  border-radius: 5px;
+  font-size: 0.95rem;
+}
+
+.dark-mode .project-problem,
+.dark-mode .project-role {
+  background: rgba(102, 126, 234, 0.2);
+}
+
+.project-features {
+  margin-bottom: 20px;
+}
+
+.project-features strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #2d3748;
+  font-size: 1rem;
+}
+
+.dark-mode .project-features strong {
+  color: #e2e8f0;
+}
+
+.project-features ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-features li {
+  padding: 8px 0 8px 25px;
+  position: relative;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Pixel-square bullet */
+.project-features li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 16px;
+  width: 8px;
+  height: 8px;
+  background: #667eea;
+  box-shadow: 2px 2px 0 #764ba2;
+}
+
+.tech-section {
+  margin-bottom: 30px;
+}
+
+.tech-label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 1rem;
+}
+
+.dark-mode .tech-label {
+  color: #e2e8f0;
+}
+
+.tech-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tech-icon {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(102, 126, 234, 0.2);
+}
+
+.project-links {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.project-btn {
+  text-decoration: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.project-btn svg {
+  font-size: 1.1rem;
+}
+
+.project-btn:not(.outline) {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.project-btn.outline {
+  border: 2px solid #667eea;
+  color: #667eea;
+  background-color: transparent;
+}
+
+.project-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.project-btn.outline:hover {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-color: transparent;
+}
+
+@media (max-width: 968px) {
+
+  .project-container, 
+  .project-container.reverse {
+    flex-direction: column;
+  }
+
+  .project-details {
+    padding: 40px 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .projects-section {
+    padding: 60px 15px;
+  }
+
+  .project-details {
+    padding: 30px 20px;
+  }
+
+  .project-details h3 {
+    font-size: 1.5rem;
+  }
+
+}
+
+/* ---- Project preview: screenshot in a small browser window ---- */
+.project-image-wrapper {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 40px;
+  min-width: 0;
+}
+
+.browser-frame {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
+.dark-mode .browser-frame {
+  background: #0f172a;
+  border-color: #334155;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  background: #edf2f7;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dark-mode .browser-bar {
+  background: #1e293b;
+  border-bottom-color: #334155;
+}
+
+.browser-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+  flex-shrink: 0;
+}
+
+.browser-dot:nth-child(2) {
+  background: #febc2e;
+}
+
+.browser-dot:nth-child(3) {
+  background: #28c840;
+}
+
+.browser-url {
+  flex: 1;
+  min-width: 0;
+  margin-left: 10px;
+  padding: 3px 12px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #718096;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dark-mode .browser-url {
+  background: #0f172a;
+  color: #94a3b8;
+}
+
+.browser-view {
+  aspect-ratio: 16 / 10;
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Shown when a project has no screenshot yet */
+.project-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  font-family: var(--font-vt323), monospace;
+  font-size: 3rem;
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 968px) {
+  .project-image-wrapper {
+    width: 100%;
+    padding: 30px 30px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .project-image-wrapper {
+    padding: 20px 20px 0;
+  }
+
+  .project-image-placeholder {
+    font-size: 2.2rem;
+  }
+}
+
+.project-btn .pixel-icon {
+  font-size: 1.5rem;
+}

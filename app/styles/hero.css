@@ -1,0 +1,762 @@
+.hero-section {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  padding-top: 73px;
+  overflow: hidden;
+  background: var(--wall);
+  /* Stops accidental highlighting while playing with the grid trail. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* The room by day and by night (used by DeskScene.tsx). */
+.light-mode {
+  --wall: #fbdcae;
+  --wall-line: rgba(168, 62, 18, 0.09);
+  --frame: #8a5a34;
+  --sky: #8fd3ee;
+  --orb: #ffd23f;
+  --orb-cut: transparent;
+  --star: transparent;
+  --city: #e8906b;
+  --city-2: #f3b184;
+  --lit: #fff3dc;
+  --river: #3f8fb8;
+  --ripple: #bfe6f5;
+  --bridge: #fffaf0;
+  --desk-top: #b3713f;
+  --desk: #8a5a34;
+  --desk-line: #74482a;
+  --steam: #ffffff;
+  --bulb: #b8a583;
+  --lamp-light: 0;
+  --lamp-arm: #1d1b33;
+  --note: #a83e12;
+  --smoke: #8f8796;
+  --kite-string: #5a5673;
+}
+
+.dark-mode {
+  --wall: #1a2042;
+  --wall-line: rgba(255, 243, 220, 0.05);
+  --frame: #5b3b2a;
+  --sky: #0b0f26;
+  --orb: #fff3dc;
+  --orb-cut: #0b0f26;
+  --star: #fff3dc;
+  --city: #2b3468;
+  --city-2: #384280;
+  --lit: #ffc93c;
+  --river: #16204a;
+  --ripple: #4a5593;
+  --bridge: #f28c3c;
+  --desk-top: #7a4c30;
+  --desk: #523324;
+  --desk-line: #40271b;
+  --steam: #8b93bd;
+  --bulb: #fff0b0;
+  --lamp-light: 0.22;
+  --lamp-arm: #8b93bd;
+  --note: #ffc93c;
+  --smoke: #aab0d4;
+  --kite-string: #8b93bd;
+}
+
+/* Wallpaper grid. Its size must match cellSize() in HeroGridTrail.tsx. */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--wall-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--wall-line) 2px, transparent 2px);
+  background-size: 40px 40px;
+  background-position: center center;
+  pointer-events: none;
+}
+
+.hero-grid-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 40px;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.hero-text {
+  align-self: center;
+  position: relative;
+  z-index: 2;
+  /* Leaves room for the desk that runs along the bottom. */
+  padding: 32px 0 150px;
+  /* The car drives underneath; only the links take clicks. */
+  pointer-events: none;
+}
+
+.hero-text a {
+  pointer-events: auto;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-size: clamp(3.25rem, 6.2vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+
+.hero-subtitle {
+  margin-bottom: 28px;
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---- The desk scene ---- */
+.desk-scene {
+  position: relative;
+  align-self: end;
+  justify-self: end;
+  /* The scene is square, so this keeps all of it on screen on short laptops. */
+  width: min(100%, max(480px, calc(100svh - 73px)));
+}
+
+.desk-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The desk runs past the drawing to both sides of the hero. */
+  overflow: visible;
+}
+
+.scene-me {
+  animation: typing-bob 1.2s steps(1) infinite;
+}
+
+@keyframes typing-bob {
+  50% { transform: translateY(1px); }
+}
+
+.chai-steam {
+  animation: steam 1.6s steps(4) infinite;
+}
+
+@keyframes steam {
+  from { transform: translateY(2px); opacity: 1; }
+  to { transform: translateY(-4px); opacity: 0; }
+}
+
+.monitor-text {
+  font-family: var(--font-vt323), monospace;
+  font-size: 7.5px;
+  fill: #ffc93c;
+}
+
+.monitor-cursor {
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+.lamp-glow {
+  fill: #ffe08a;
+  opacity: var(--lamp-light);
+}
+
+.speech-bubble {
+  position: absolute;
+  z-index: 2;
+  left: 43.75%;
+  bottom: 47%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 70%;
+  padding: 8px 14px;
+  font-family: var(--font-vt323), monospace;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--ink-fixed);
+  background: var(--cream);
+  border: 3px solid var(--ink-fixed);
+}
+
+/* Stepped pixel tail */
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--cream);
+  box-shadow:
+    -6px 0 0 var(--ink-fixed),
+    6px 0 0 var(--ink-fixed),
+    0 6px 0 var(--ink-fixed);
+}
+
+.scene-hit {
+  position: absolute;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.scene-hit.draggable {
+  cursor: grab;
+  /* Lets a finger drag it instead of scrolling the page. */
+  touch-action: none;
+}
+
+.scene-hit.dragging {
+  cursor: grabbing;
+}
+
+.sunflower {
+  transition: transform 1s steps(8) 0.5s;
+}
+
+.sway {
+  animation: sway 3s steps(1) infinite;
+}
+
+@keyframes sway {
+  50% { transform: translateX(1px); }
+}
+
+/* Music from the headphones. */
+.music-note {
+  animation: note-left 2.2s steps(14) infinite backwards;
+}
+
+.music-note.right {
+  animation-name: note-right;
+}
+
+@keyframes note-left {
+  from { transform: translate(6px, 4px); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translate(-6px, -22px); opacity: 0; }
+}
+
+@keyframes note-right {
+  from { transform: translate(-6px, 4px); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translate(6px, -22px); opacity: 0; }
+}
+
+/* ---- The toy car: drives to the lamp, half way along the desk, turns, drives back ---- */
+.desk-scene {
+  /* Scene units: the hero's left edge, and half way along the desk. */
+  --car-start: -138;
+  --car-end: -8;
+  /* Lets .car-hit measure in scene units: 160 of them fill 100cqw. */
+  container-type: inline-size;
+}
+
+.car-drive {
+  transform: translateX(calc(var(--car-end) * 1px));
+  animation: car-drive 11s linear infinite;
+}
+
+.car-turn {
+  transform-origin: 6.5px 0;
+  animation: car-turn 11s linear infinite;
+}
+
+.car-smoke {
+  fill: var(--smoke);
+  animation: car-smoke 0.9s steps(6) infinite backwards;
+}
+
+@keyframes car-smoke {
+  from { transform: translate(0, 0); opacity: 0.8; }
+  to { transform: translate(-6px, -4px); opacity: 0; }
+}
+
+@keyframes car-drive {
+  0% { transform: translateX(calc(var(--car-start) * 1px)); animation-timing-function: ease-in-out; }
+  44%, 50% { transform: translateX(calc(var(--car-end) * 1px)); animation-timing-function: ease-in-out; }
+  94%, 100% { transform: translateX(calc(var(--car-start) * 1px)); }
+}
+
+@keyframes car-turn {
+  0%, 44% { transform: scaleX(1); }
+  50%, 94% { transform: scaleX(-1); }
+  100% { transform: scaleX(1); }
+}
+
+/* The button over the car takes the same trip, in the same time. */
+.car-hit {
+  transform: translateX(calc(var(--car-end) * 0.625cqw));
+  animation: car-hit 11s linear infinite;
+}
+
+@keyframes car-hit {
+  0% {
+    transform: translateX(calc(var(--car-start) * 0.625cqw));
+    animation-timing-function: ease-in-out;
+  }
+  44%, 50% {
+    transform: translateX(calc(var(--car-end) * 0.625cqw));
+    animation-timing-function: ease-in-out;
+  }
+  94%, 100% { transform: translateX(calc(var(--car-start) * 0.625cqw)); }
+}
+
+/* ---- Outside the window ---- */
+.window-rain {
+  animation: window-rain 0.9s linear infinite;
+}
+
+@keyframes window-rain {
+  to { transform: translateY(78px); }
+}
+
+.kite {
+  animation: kite 4s ease-in-out infinite alternate;
+}
+
+.kite.two {
+  animation-duration: 5.5s;
+  animation-delay: -2s;
+}
+
+.kite.three {
+  animation-duration: 6.5s;
+  animation-delay: -4s;
+}
+
+@keyframes kite {
+  from { transform: translate(-3px, 3px); }
+  to { transform: translate(5px, -3px); }
+}
+
+/* It only snows on the hero while it snows outside. */
+.snow-fall {
+  transition: opacity 0.6s;
+}
+
+.hero-section:has(.desk-scene:not([data-weather='snow'])) .snow-fall {
+  opacity: 0;
+}
+
+/* ---- Chai: he drinks it, then has an idea ---- */
+.sipping {
+  animation: sipping 0.5s steps(1) infinite;
+}
+
+@keyframes sipping {
+  50% { transform: translateY(-1px); }
+}
+
+.chai-level {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  /* As long as DRINK_MS in DeskScene.tsx, less a moment to see the empty glass. */
+  animation: chai-level 1.7s steps(7) both;
+}
+
+@keyframes chai-level {
+  to { transform: scaleY(0); }
+}
+
+.idea-bulb {
+  width: 1.3em;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  animation: idea-bulb 0.8s steps(1) 3;
+}
+
+@keyframes idea-bulb {
+  50% { filter: brightness(1.35); transform: translateY(-3px); }
+}
+
+/* ---- Snowball and watering ---- */
+.snowball {
+  animation: snowball 0.45s linear both;
+}
+
+@keyframes snowball {
+  from { transform: translate(var(--from-x), var(--from-y)); }
+  50% { transform: translate(calc(var(--from-x) / 2), calc(var(--from-y) - 6px)); }
+  99% { transform: translate(0, 0); opacity: 1; }
+  to { transform: translate(0, 0); opacity: 0; }
+}
+
+/* Lands with the snowball, then gets wiped off from left to right. */
+.snowy-glasses {
+  animation: wipe 3.1s steps(12) 0.45s both;
+}
+
+@keyframes wipe {
+  0% { clip-path: inset(0 0 0 0); opacity: 0; }
+  1%, 65% { clip-path: inset(0 0 0 0); opacity: 1; }
+  100% { clip-path: inset(0 0 0 100%); opacity: 1; }
+}
+
+.water-drop {
+  animation: water-drop 0.5s linear infinite backwards;
+}
+
+@keyframes water-drop {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(14px); opacity: 0; }
+}
+
+/* ---- Projects in the speech bubble ---- */
+.laptop-apps {
+  max-width: 96%;
+}
+
+.laptop-apps ul {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+  list-style: none;
+}
+
+.laptop-apps a {
+  display: block;
+  padding: 6px 10px;
+  font-size: 1.25rem;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+
+.laptop-apps a:hover {
+  background: var(--orange);
+}
+
+.laptop-apps svg {
+  display: block;
+  width: 40px;
+  margin: 0 auto 4px;
+}
+
+/* ---- Counter and music button, on the front of the desk ---- */
+.desk-controls {
+  position: absolute;
+  left: 1%;
+  bottom: 3.5%;
+  display: flex;
+  gap: 8px;
+}
+
+.desk-controls button {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-family: var(--font-vt323), monospace;
+  font-size: 1.35rem;
+  color: var(--ink-fixed);
+  background: var(--cream);
+  border: 3px solid var(--ink-fixed);
+  cursor: pointer;
+}
+
+.desk-controls button:hover {
+  background: var(--orange);
+}
+
+/* ---- Dialogs opened from the desk (components/ui/PixelDialog.tsx) ---- */
+html:has(.pixel-dialog[open]) {
+  overflow: hidden;
+}
+
+.pixel-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow-y: auto;
+  color: var(--ink);
+  background: var(--panel);
+  border: 4px solid var(--line);
+  box-shadow: 8px 8px 0 var(--shadow);
+}
+
+.pixel-dialog::backdrop {
+  background: rgba(8, 10, 24, 0.7);
+}
+
+.dialog-body {
+  position: relative;
+  padding: 32px;
+  line-height: 1.6;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.dialog-body h2 {
+  margin: 0 56px 20px 0;
+  font-family: var(--display);
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.dialog-body a:not(.pixel-btn) {
+  color: var(--accent);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  color: inherit;
+  background: none;
+  border: 3px solid var(--line);
+  cursor: pointer;
+}
+
+.dialog-close:hover {
+  color: var(--ink-fixed);
+  background: var(--orange);
+}
+
+.dialog-body .pixel-btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.education-years {
+  font-family: var(--font-vt323), monospace;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.education-degree {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Terminal: dark in both themes, like the monitor it opens from. */
+.terminal-dialog {
+  width: min(720px, calc(100vw - 32px));
+  color: #f4e6c4;
+  background: #10261f;
+  border-color: #e6d6b8;
+}
+
+.terminal-dialog .dialog-body {
+  font-family: var(--font-vt323), monospace;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.terminal-dialog h2 {
+  color: #ffc93c;
+}
+
+.terminal-dialog .dialog-close {
+  border-color: #e6d6b8;
+}
+
+.terminal-log {
+  height: min(320px, 42dvh);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.terminal-entry {
+  margin-bottom: 14px;
+}
+
+.terminal-command,
+.terminal-dialog .dialog-body a {
+  color: #ffc93c;
+}
+
+.terminal-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 0 12px;
+  border: 3px solid #e6d6b8;
+}
+
+.terminal-form:focus-within {
+  border-color: #ffc93c;
+}
+
+.terminal-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+
+.terminal-form input::placeholder {
+  color: #93a89b;
+}
+
+.terminal-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.terminal-shortcuts button {
+  min-height: 40px;
+  padding: 4px 14px;
+  font: inherit;
+  color: var(--ink-fixed);
+  background: #e6d6b8;
+  border: 0;
+  cursor: pointer;
+}
+
+.terminal-shortcuts button:hover {
+  background: #ffc93c;
+}
+
+/* Its digits are easier to tell apart than the display font's. */
+.found-dialog h2 {
+  font-family: var(--font-vt323), monospace;
+  font-weight: 400;
+}
+
+.found-reward {
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.found-reward .pixel-btn {
+  margin-top: 12px;
+}
+
+.found-list {
+  list-style: none;
+}
+
+.found-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 3px 0;
+  color: var(--muted);
+}
+
+.found-list li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--line);
+}
+
+.found-list li.found {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.found-list li.found::before {
+  background: var(--orange);
+}
+
+@media (max-width: 968px) {
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    gap: 72px;
+    padding: 0 20px;
+  }
+
+  .hero-text {
+    padding: 32px 0 0;
+  }
+
+  .desk-scene {
+    width: 100%;
+    max-width: 640px;
+    justify-self: center;
+    --car-start: -6;
+    --car-end: 39;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section::after {
+    background-size: 28px 28px;
+  }
+
+  .hero-content {
+    gap: 56px;
+    padding: 0 16px;
+  }
+
+  .hero-text {
+    padding-top: 20px;
+  }
+
+  .hero-actions {
+    gap: 12px;
+  }
+
+  .hero-actions .pixel-btn {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
+
+  .speech-bubble {
+    padding: 6px 10px;
+    font-size: 1.15rem;
+    max-width: 90%;
+  }
+
+  .laptop-apps {
+    max-width: 100%;
+  }
+
+  .laptop-apps a {
+    padding: 4px 6px;
+    font-size: 1.1rem;
+  }
+
+  .laptop-apps svg {
+    width: 30px;
+  }
+
+  .desk-controls button {
+    font-size: 1.15rem;
+  }
+
+  .dialog-body {
+    padding: 24px 20px;
+  }
+}
