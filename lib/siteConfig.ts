@@ -1,4 +1,7 @@
 // Shared site constants so every component links to the same files.
+// The address the live site ends up on; the one without www redirects here.
+export const SITE_URL = "https://www.meetrajparmar.in";
+
 export const RESUME_URL = "/resume.pdf";
 export const RESUME_FILENAME = "Meetraj_Parmar_Resume.pdf";
 

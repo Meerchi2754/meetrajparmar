@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Pixelify_Sans, Poppins, VT323 } from "next/font/google";
 import Script from "next/script";
-import { WINTER } from "@/lib/siteConfig";
+import { SITE_URL, WINTER } from "@/lib/siteConfig";
 import { GTAG_SCRIPT, GTM_ID, THEME_SCRIPT } from "@/lib/headScripts";
 // Order matters: later files win where rules or keyframes share a name.
 import "./globals.css";
@@ -14,6 +14,7 @@ import "./styles/contact.css";
 import "./styles/contact-fab.css";
 import "./styles/sections.css";
 import "./styles/winter.css";
+import "./styles/not-found.css";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -41,7 +42,7 @@ const socialDescription =
   "Full Stack Developer specializing in React, Node.js, and modern web technologies. Building production-ready applications with seamless user experiences.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://meetrajparmar.in/"),
+  metadataBase: new URL(SITE_URL),
   title,
   description:
     "Meetraj Parmar - Full Stack Developer. Specializing in React, Node.js, Next.js, and modern web development. View my portfolio of production-ready web applications.",
@@ -49,26 +50,25 @@ export const metadata: Metadata = {
     "Meetraj Parmar, Full Stack Developer, React Developer, Node.js, Next.js, TypeScript, Web Developer, Android Developer, Desktop Application Developer, Portfolio",
   authors: [{ name: "Meetraj Parmar" }],
   verification: { google: "cMFfPS1CjUHE0J5EeJk0gzhzHqhtRs-yNcybmzeitQ0" },
-  alternates: { canonical: "https://meetrajparmar.in/" },
+  alternates: { canonical: SITE_URL },
   manifest: "/manifest.json",
   icons: {
     icon: { url: "/favicon.png", type: "image/png" },
     apple: "/logo192.png",
   },
+  // The share picture is opengraph-image.png in this folder.
   openGraph: {
     type: "website",
-    url: "https://meetrajparmar.in/",
+    url: SITE_URL,
     title,
     description: socialDescription,
-    images: "https://meetrajparmar.in/logo512.png",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title,
     description: socialDescription,
-    images: "https://meetrajparmar.in/logo512.png",
   },
-  other: { "twitter:url": "https://meetrajparmar.in/" },
+  other: { "twitter:url": SITE_URL },
 };
 
 export const viewport: Viewport = {
