@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Pixelify_Sans, Poppins, VT323 } from "next/font/google";
 import Script from "next/script";
 import { WINTER } from "@/lib/siteConfig";
-import { GA_ID, GA_SCRIPT, GTM_ID, GTM_SCRIPT, THEME_SCRIPT } from "@/lib/headScripts";
+import { GTAG_SCRIPT, GTM_ID, THEME_SCRIPT } from "@/lib/headScripts";
 // Order matters: later files win where rules or keyframes share a name.
 import "./globals.css";
 import "./styles/navbar.css";
@@ -77,7 +77,7 @@ export const viewport: Viewport = {
   themeColor: "#12162e",
 };
 
-// Only the deployed build reports analytics, so local work isn't counted.
+// Only the production build reports analytics, so local work isn't counted.
 const analyticsEnabled = process.env.NODE_ENV === "production";
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -93,22 +93,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
-        {analyticsEnabled && (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-            />
-          </noscript>
-        )}
         {children}
         {analyticsEnabled && (
           <>
-            <Script id="gtm">{GTM_SCRIPT}</Script>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
-            <Script id="gtag">{GA_SCRIPT}</Script>
+            <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+            <Script id="gtag">{GTAG_SCRIPT}</Script>
           </>
         )}
       </body>

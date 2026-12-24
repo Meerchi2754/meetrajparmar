@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local tool settings
+/.claude/
+
+# stray build cache created from a Windows path
+/D:*
+
+# logs and editor/system files
+*.log
+Thumbs.db
+.idea/
+*.swp
