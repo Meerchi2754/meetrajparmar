@@ -159,29 +159,29 @@ const ProjectCard = ({
 
 export const projectsData: Project[] = [
   {
-    id: "zeecare",
-    title: "ZeeCare: Health Appointment Booking",
-    description: "A real-time appointment booking system with dynamic time slot availability and status management.",
-    problem: "Healthcare providers needed an efficient system to manage appointments and payments online",
-    role: "Full Stack Developer - Built the complete application from frontend to backend",
+    id: "healthqueue",
+    title: "HealthQueue: Doctor Appointment Booking",
+    description: "An online appointment platform for small clinics, so patients book a set time and skip the waiting room queue.",
+    problem: "Small clinics needed a simple way to manage appointments and payments, without patients waiting in a queue",
+    role: "Full Stack Developer - Built the booking flow, payments, and the clinic and doctor pages",
     features: [
-      "Integrated Razorpay payment gateway with online and cash modes",
-      "Order creation and payment verification with webhook handling",
-      "Real-time appointment slot management",
-      "User authentication and role-based access"
+      "Booking up to two weeks ahead, with only the free time slots on offer",
+      "Razorpay payments with verification and webhooks, or cash at the clinic",
+      "Separate areas for patients, doctors and clinics",
+      "Cancellation up to 2 hours before the visit, with refunds tracked by the clinic"
     ],
-    technologies: ["Next.js", "TypeScript", "Supabase", "React", "Prisma ORM", "Razorpay"],
+    technologies: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma ORM", "Razorpay"],
     outfit: "doctor",
     facts: [
+      { value: "3", label: "steps to book a visit" },
       { value: "2", label: "ways to pay: online or cash" },
-      { value: "Live", label: "appointment slots" },
     ],
-    imageSrc: "/projects/zeecare.jpg",
-    imageAlt: "ZeeCare appointment booking app screenshot",
-    imageHeight: 637,
+    imageSrc: "/projects/healthqueue.jpg",
+    imageAlt: "HealthQueue home page with the headline Skip the waiting room queue",
+    imageHeight: 667,
     reverse: false,
-    githubLink: "https://github.com/Meerchi2754/ZeeCare",
-    liveLink: "https://hospital-management-system-zk.netlify.app/"
+    githubLink: "https://github.com/Meerchi2754/HealthQueue",
+    liveLink: "https://healthqueue.meetrajparmar.in/"
   },
   {
     id: "bughive",
@@ -233,7 +233,7 @@ export const projectsData: Project[] = [
     imageAlt: "Urban Rozgar home page for booking professional services",
     imageHeight: 690,
     reverse: false,
-    githubLink: "https://github.com/Meerchi2754/UrbanRozgar",
+    githubLink: "https://github.com/Meerchi2754/Urban-Rozgar",
     liveLink: "https://urban-rozgaar.meetrajparmar.in/"
   }
 ];

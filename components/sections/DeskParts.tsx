@@ -565,7 +565,7 @@ export const SnowyGlasses = () => (
 );
 
 const APP_ICONS: Record<string, Block[]> = {
-  zeecare: [
+  healthqueue: [
     [1, 1, 3, 1, "#d3393a"],
     [6, 1, 3, 1, "#d3393a"],
     [0, 2, 10, 3, "#d3393a"],
